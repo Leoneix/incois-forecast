@@ -1,0 +1,65 @@
+copernicus:
+  datasets:
+    thetao:
+      dataset_id: "cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m"
+      variables: ["thetao"]
+      has_depth: true
+    so:
+      dataset_id: "cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m"
+      variables: ["so"]
+      has_depth: true
+    cur:
+      dataset_id: "cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m"
+      variables: ["uo", "vo"]
+      has_depth: true
+    mld:
+      dataset_id: "cmems_mod_glo_phy_anfc_0.083deg_P1D-m"
+      variables: ["mlotst"]
+      has_depth: false
+
+regions:
+  EAS:
+    bbox: { lon_min: 65.0, lon_max: 78.0, lat_min: 5.0, lat_max: 25.0 }
+    feature_scaling: { lon_min: 65.0, lon_max: 100.0, lat_min: 5.0, lat_max: 25.0 }
+    depth_min: 0.49
+    depth_max: 0.50
+    surface_only: true
+    max_lag_days: 7
+    lag_days: [3, 7]
+    log10_mlotst_lags: true
+    grid_step: 0.25
+    regrid_method: "linear"
+    models:
+      q10: "lgbm_q10_final_arabian.pkl"
+      q50: "lgbm_q50_final_arabian.pkl"
+      q90: "lgbm_q90_final_arabian.pkl"
+  BoB:
+    bbox: { lon_min: 78.0, lon_max: 100.0, lat_min: 5.0, lat_max: 23.0 }
+    feature_scaling: { lon_min: 65.0, lon_max: 100.0, lat_min: 5.0, lat_max: 25.0 }
+    depth_min: 0.49
+    depth_max: 0.50
+    surface_only: true
+    max_lag_days: 7
+    lag_days: [3, 7]
+    log10_mlotst_lags: true
+    grid_step: 0.25
+    regrid_method: "linear"
+    models:
+      q10: "lgbm_q10_final_arabian.pkl"
+      q50: "lgbm_q50_final_bob.pkl"
+      q90: "lgbm_q90_final_arabian.pkl"
+  WAS:
+    bbox: { lon_min: 45.0, lon_max: 65.0, lat_min: 5.0, lat_max: 26.0 }
+    feature_scaling: { lon_min: 45.0, lon_max: 65.0, lat_min: 5.0, lat_max: 26.0 }
+    depth_min: 0.49
+    depth_max: 0.50
+    surface_only: true
+    max_lag_days: 7
+    lag_days: [3, 7]
+    log10_mlotst_lags: false
+    grid_step: 0.25
+    regrid_method: "linear"
+    models:
+      q10: "lgbm_q10_final_arabian.pkl"
+      q50: "lgbm_q50_final_arabian.pkl"
+      q90: "lgbm_q90_final_arabian.pkl"

@@ -1,0 +1,31 @@
+{
+  "region": "WAS",
+  "target": "CHL",
+  "target_units": "log10(mg m-3)",
+  "dtype": "float32",
+  "features": [
+    "lat_scaled",
+    "lon_scaled",
+    "month_cos",
+    "month_sin",
+    "day_cos",
+    "day_sin",
+    "okubo_weiss",
+    "vorticity",
+    "uo",
+    "vo",
+    "mlotst",
+    "thetao",
+    "so",
+    "uo_lag3",
+    "uo_lag7",
+    "vo_lag3",
+    "vo_lag7",
+    "mlotst_lag3",
+    "mlotst_lag7",
+    "thetao_lag3",
+    "thetao_lag7",
+    "so_lag3",
+    "so_lag7"
+  ]
+}
