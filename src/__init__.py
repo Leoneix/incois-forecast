@@ -1,1 +1,1 @@
-"""INCOIS daily forecast pipeline package."""
+"""Chl-a daily forecast pipeline package."""

@@ -24,12 +24,11 @@ DEFAULT_LAG_DAYS: tuple[int, ...] = (3, 7)
 
 # Coordinate scaling bounds from training scripts (prep.py / predict_*_q50.py)
 DEFAULT_FEATURE_SCALING: dict[str, dict[str, float]] = {
-    "EAS": {"lat_min": 5.0, "lat_max": 25.0, "lon_min": 65.0, "lon_max": 100.0},
-    "BoB": {"lat_min": 5.0, "lat_max": 25.0, "lon_min": 65.0, "lon_max": 100.0},
+    "EAS": {"lat_min": 5.0, "lat_max": 25.0, "lon_min": 65.0, "lon_max": 78.0},
+    "BoB": {"lat_min": 5.0, "lat_max": 23.0, "lon_min": 78.0, "lon_max": 100.0},
     "WAS": {"lat_min": 5.0, "lat_max": 26.0, "lon_min": 45.0, "lon_max": 65.0},
 }
-# BoB/EAS models were trained with log10 on mlotst and its lags;
-# WAS models were trained with log10 on mlotst only (lags remain in meters).
+
 DEFAULT_LOG10_MLOTST_LAGS: dict[str, bool] = {
     "EAS": True,
     "BoB": True,
