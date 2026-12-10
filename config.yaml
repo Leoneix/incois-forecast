@@ -20,7 +20,8 @@ copernicus:
 regions:
   EAS:
     bbox: { lon_min: 65.0, lon_max: 78.0, lat_min: 5.0, lat_max: 25.0 }
-    feature_scaling: { lon_min: 65.0, lon_max: 100.0, lat_min: 5.0, lat_max: 25.0 }
+    feature_scaling:
+      { lon_min: 65.0, lon_max: 78.0, lat_min: 5.0, lat_max: 25.0 }
     depth_min: 0.49
     depth_max: 0.50
     surface_only: true
@@ -35,7 +36,8 @@ regions:
       q90: "lgbm_q90_final_arabian.pkl"
   BoB:
     bbox: { lon_min: 78.0, lon_max: 100.0, lat_min: 5.0, lat_max: 23.0 }
-    feature_scaling: { lon_min: 65.0, lon_max: 100.0, lat_min: 5.0, lat_max: 25.0 }
+    feature_scaling:
+      { lon_min: 78.0, lon_max: 100.0, lat_min: 5.0, lat_max: 23.0 }
     depth_min: 0.49
     depth_max: 0.50
     surface_only: true
@@ -50,7 +52,8 @@ regions:
       q90: "lgbm_q90_final_arabian.pkl"
   WAS:
     bbox: { lon_min: 45.0, lon_max: 65.0, lat_min: 5.0, lat_max: 26.0 }
-    feature_scaling: { lon_min: 45.0, lon_max: 65.0, lat_min: 5.0, lat_max: 26.0 }
+    feature_scaling:
+      { lon_min: 45.0, lon_max: 65.0, lat_min: 5.0, lat_max: 26.0 }
     depth_min: 0.49
     depth_max: 0.50
     surface_only: true
