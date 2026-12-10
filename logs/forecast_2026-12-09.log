@@ -1082,3 +1082,59 @@
 2026-12-09 15:35:58,905 [INFO] infer: Saved forecast NetCDF: C:\Users\parth\Documents\incois-forecast\data\forecasts\WAS\forecast_WAS_20261209.nc
 2026-12-09 15:35:58,908 [INFO] run_daily: [WAS] Completed daily forecast: C:\Users\parth\Documents\incois-forecast\data\forecasts\WAS\forecast_WAS_20261209.nc
 2026-12-09 15:35:58,908 [INFO] run_daily: All regions completed successfully.
+2026-12-10 09:08:20,686 [INFO] run_daily: === INCOIS Forecast Run | date=2026-12-09 | mode=bootstrap | regions=EAS ===
+2026-12-10 09:08:20,686 [INFO] run_daily: [EAS] Bootstrapping 9 historical days prior to 2026-12-09...
+2026-12-10 09:08:21,356 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-11-30
+2026-12-10 09:08:21,640 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-01
+2026-12-10 09:08:21,940 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-02
+2026-12-10 09:08:22,258 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-03
+2026-12-10 09:08:22,558 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-04
+2026-12-10 09:08:22,865 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-05
+2026-12-10 09:08:23,179 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-06
+2026-12-10 09:08:23,489 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-07
+2026-12-10 09:08:23,801 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-08
+2026-12-10 09:08:23,802 [INFO] run_daily: All regions completed successfully.
+2026-12-10 09:08:26,170 [INFO] run_daily: === INCOIS Forecast Run | date=2026-12-09 | mode=daily | regions=EAS ===
+2026-12-10 09:08:26,541 [INFO] ingest: Merged raw file already exists, skipping download: C:\Users\parth\Documents\incois-forecast\data\raw\EAS\raw_EAS_20261209.nc
+2026-12-10 09:08:26,542 [INFO] preprocess: Preprocessing raw_EAS_20261209.nc for EAS...
+2026-12-10 09:08:31,106 [INFO] preprocess: Saved daily state snapshot (T=2026-12-09): C:\Users\parth\Documents\incois-forecast\data\state\EAS\state_20261209.nc
+2026-12-10 09:08:33,117 [INFO] preprocess: Saved preprocessed NetCDF: C:\Users\parth\Documents\incois-forecast\data\preprocessed\EAS\preprocessed_EAS_20261209.nc
+2026-12-10 09:08:33,127 [INFO] features: Building inference features for EAS (preprocessed_EAS_20261209.nc)...
+2026-12-10 09:08:34,141 [INFO] features: Valid feature cells for EAS: 8322 / 12879 total (per lead T+1..T+3: [2774, 2774, 2774])
+2026-12-10 09:08:34,188 [INFO] features: Saved feature cube: C:\Users\parth\Documents\incois-forecast\data\features\EAS\features_EAS_20261209.nc
+2026-12-10 09:08:34,189 [INFO] infer: Running quantile inference for EAS (features_EAS_20261209.nc)...
+2026-12-10 09:08:38,012 [INFO] infer: Resolved 7 quantile crossings (0.08% of 8322 cells) via np.sort.
+2026-12-10 09:08:38,014 [INFO] infer:   EAS q10 log10(CHL): min=-1.1430, median=-0.9742, max=0.2680
+2026-12-10 09:08:38,015 [INFO] infer:   EAS q50 log10(CHL): min=-1.0664, median=-0.8687, max=0.5687
+2026-12-10 09:08:38,015 [INFO] infer:   EAS q90 log10(CHL): min=-1.0149, median=-0.7724, max=0.9117
+2026-12-10 09:08:38,035 [INFO] infer: Saved forecast NetCDF: C:\Users\parth\Documents\incois-forecast\data\forecasts\EAS\forecast_EAS_20261209.nc
+2026-12-10 09:08:38,039 [INFO] run_daily: [EAS] Completed daily forecast: C:\Users\parth\Documents\incois-forecast\data\forecasts\EAS\forecast_EAS_20261209.nc
+2026-12-10 09:08:38,039 [INFO] run_daily: All regions completed successfully.
+2026-12-10 09:10:01,416 [INFO] run_daily: === INCOIS Forecast Run | date=2026-12-09 | mode=bootstrap | regions=EAS ===
+2026-12-10 09:10:01,416 [INFO] run_daily: [EAS] Bootstrapping 9 historical days prior to 2026-12-09...
+2026-12-10 09:10:01,724 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-11-30
+2026-12-10 09:10:01,999 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-01
+2026-12-10 09:10:02,273 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-02
+2026-12-10 09:10:02,554 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-03
+2026-12-10 09:10:02,828 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-04
+2026-12-10 09:10:03,115 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-05
+2026-12-10 09:10:03,419 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-06
+2026-12-10 09:10:03,700 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-07
+2026-12-10 09:10:03,979 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-08
+2026-12-10 09:10:03,979 [INFO] run_daily: All regions completed successfully.
+2026-12-10 09:10:06,135 [INFO] run_daily: === INCOIS Forecast Run | date=2026-12-09 | mode=daily | regions=EAS ===
+2026-12-10 09:10:06,496 [INFO] ingest: Merged raw file already exists, skipping download: C:\Users\parth\Documents\incois-forecast\data\raw\EAS\raw_EAS_20261209.nc
+2026-12-10 09:10:06,497 [INFO] preprocess: Preprocessing raw_EAS_20261209.nc for EAS...
+2026-12-10 09:10:07,562 [INFO] preprocess: Saved daily state snapshot (T=2026-12-09): C:\Users\parth\Documents\incois-forecast\data\state\EAS\state_20261209.nc
+2026-12-10 09:10:09,880 [INFO] preprocess: Saved preprocessed NetCDF: C:\Users\parth\Documents\incois-forecast\data\preprocessed\EAS\preprocessed_EAS_20261209.nc
+2026-12-10 09:10:09,882 [INFO] features: Building inference features for EAS (preprocessed_EAS_20261209.nc)...
+2026-12-10 09:10:10,879 [INFO] features: Valid feature cells for EAS: 8322 / 12879 total (per lead T+1..T+3: [2774, 2774, 2774])
+2026-12-10 09:10:10,929 [INFO] features: Saved feature cube: C:\Users\parth\Documents\incois-forecast\data\features\EAS\features_EAS_20261209.nc
+2026-12-10 09:10:10,930 [INFO] infer: Running quantile inference for EAS (features_EAS_20261209.nc)...
+2026-12-10 09:10:13,491 [INFO] infer: Resolved 7 quantile crossings (0.08% of 8322 cells) via np.sort.
+2026-12-10 09:10:13,492 [INFO] infer:   EAS q10 log10(CHL): min=-1.1430, median=-0.9742, max=0.2680
+2026-12-10 09:10:13,492 [INFO] infer:   EAS q50 log10(CHL): min=-1.0664, median=-0.8687, max=0.5687
+2026-12-10 09:10:13,493 [INFO] infer:   EAS q90 log10(CHL): min=-1.0149, median=-0.7724, max=0.9117
+2026-12-10 09:10:13,514 [INFO] infer: Saved forecast NetCDF: C:\Users\parth\Documents\incois-forecast\data\forecasts\EAS\forecast_EAS_20261209.nc
+2026-12-10 09:10:13,518 [INFO] run_daily: [EAS] Completed daily forecast: C:\Users\parth\Documents\incois-forecast\data\forecasts\EAS\forecast_EAS_20261209.nc
+2026-12-10 09:10:13,518 [INFO] run_daily: All regions completed successfully.

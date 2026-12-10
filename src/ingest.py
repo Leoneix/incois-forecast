@@ -4,7 +4,7 @@ import argparse
 import logging
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, time as wall_time, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +18,19 @@ logging.basicConfig(
     handlers=[logging.StreamHandler(sys.stdout)],
 )
 log = logging.getLogger("ingest")
+
+IST = timezone(timedelta(hours=5, minutes=30), name="IST")
+RELEASE_TIME_IST = wall_time(hour=17, minute=30)
+
+
+def _ensure_release_time(now: datetime | None = None) -> None:
+    """Prevent Copernicus downloads before the daily 17:30 IST release."""
+    current_time = datetime.now(IST) if now is None else now.astimezone(IST)
+    if current_time.time() < RELEASE_TIME_IST:
+        raise RuntimeError(
+            "Copernicus downloads are unavailable before 17:30 IST each day "
+            f"(current time: {current_time:%Y-%m-%d %H:%M:%S %Z})."
+        )
 
 
 def _validate_netcdf(path: Path) -> bool:
@@ -40,6 +53,7 @@ def subset_with_retry(
     out_file = Path(kwargs["output_directory"]) / kwargs["output_filename"]
 
     for attempt in range(1, retries + 1):
+        _ensure_release_time()
         try:
             copernicusmarine.subset(**kwargs)
             if not _validate_netcdf(out_file):

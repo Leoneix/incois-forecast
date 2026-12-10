@@ -1,0 +1,44 @@
+2026-12-10 09:11:45,145 [INFO] run_daily: === INCOIS Forecast Run | date=2026-12-10 | mode=bootstrap | regions=EAS ===
+2026-12-10 09:11:45,146 [INFO] run_daily: [EAS] Bootstrapping 9 historical days prior to 2026-12-10...
+2026-12-10 09:11:45,452 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-01
+2026-12-10 09:11:45,730 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-02
+2026-12-10 09:11:46,011 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-03
+2026-12-10 09:11:46,285 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-04
+2026-12-10 09:11:46,570 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-05
+2026-12-10 09:11:46,845 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-06
+2026-12-10 09:11:47,118 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-07
+2026-12-10 09:11:47,393 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-08
+2026-12-10 09:11:47,698 [INFO] run_daily: [EAS] State snapshot already exists, skipping 2026-12-09
+2026-12-10 09:11:47,698 [INFO] run_daily: All regions completed successfully.
+2026-12-10 09:11:49,846 [INFO] run_daily: === INCOIS Forecast Run | date=2026-12-10 | mode=daily | regions=EAS ===
+2026-12-10 09:11:49,847 [INFO] ingest: Downloading thetao (thetao) for EAS [2026-12-10 to 2026-12-13]...
+2026-12-10 09:11:49,847 [ERROR] run_daily: [EAS] Region failed: Copernicus downloads are unavailable before 17:30 IST each day (current time: 2026-12-10 14:41:49 IST).
+Traceback (most recent call last):
+  File "C:\Users\parth\Documents\incois-forecast\run_daily.py", line 264, in main
+    fcst = run_region_daily(
+        target_date=args.date,
+    ...<7 lines>...
+        raw_keep_days=args.raw_keep_days,
+    )
+  File "C:\Users\parth\Documents\incois-forecast\run_daily.py", line 124, in run_region_daily
+    ingest_region(
+    ~~~~~~~~~~~~~^
+        target_date=target_date,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        wait_sec=wait_sec,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\parth\Documents\incois-forecast\src\ingest.py", line 161, in ingest_region
+    subset_with_retry(subset_kwargs, retries=retries, wait_sec=wait_sec)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\parth\Documents\incois-forecast\src\ingest.py", line 56, in subset_with_retry
+    _ensure_release_time()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\parth\Documents\incois-forecast\src\ingest.py", line 30, in _ensure_release_time
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Copernicus downloads are unavailable before 17:30 IST each day (current time: 2026-12-10 14:41:49 IST).
+2026-12-10 09:11:49,850 [ERROR] run_daily: Completed with failures in regions: ['EAS']
