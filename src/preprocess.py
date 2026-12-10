@@ -173,8 +173,9 @@ def compute_lagged_dataset(
     region: str,
     state_root: Path,
     lag_days: tuple[int, ...] = DEFAULT_LAG_DAYS,
+    log10_mlotst_lags: bool = True,
 ) -> xr.Dataset:
-    """Load [T-max_lag .. T-1] from state/<region>/, concatenate with T..T+lead, and compute lags."""
+    """Load historical states, transform mlotst, and compute lagged variables."""
     target_ts = pd.Timestamp(target_date).normalize()
     max_lag = max(lag_days) if lag_days else 0
 
@@ -216,6 +217,9 @@ def compute_lagged_dataset(
     full_daily_index = pd.date_range(start=min_window_ts, end=max_window_ts, freq="1D")
     ds_daily = ds_combined.reindex(time=full_daily_index)
 
+    if log10_mlotst_lags and "mlotst" in ds_daily.data_vars:
+        ds_daily["mlotst"] = np.log10(ds_daily["mlotst"].clip(min=1e-4))
+
     for var in PHYSICAL_VARS:
         if var in ds_daily.data_vars:
             for lag in lag_days:
@@ -256,22 +260,23 @@ def compute_derived_features(
     region: str,
     reg_cfg: dict[str, Any],
     lag_days: tuple[int, ...] = DEFAULT_LAG_DAYS,
+    mlotst_prelogged: bool = False,
 ) -> xr.Dataset:
     """Compute log10(mlotst), ocean dynamics derivatives, cyclic dates, and scaled coords."""
     ds_out = ds.copy()
 
-    # 1. Mixed layer depth log10 transform
-    if "mlotst" in ds_out.data_vars:
-        ds_out["mlotst"] = np.log10(ds_out["mlotst"].clip(min=1e-4))
+    if not mlotst_prelogged:
+        if "mlotst" in ds_out.data_vars:
+            ds_out["mlotst"] = np.log10(ds_out["mlotst"].clip(min=1e-4))
 
-    log10_mlotst_lags = bool(
-        reg_cfg.get("log10_mlotst_lags", DEFAULT_LOG10_MLOTST_LAGS.get(region, True))
-    )
-    if log10_mlotst_lags:
-        for lag in lag_days:
-            col = f"mlotst_lag{lag}"
-            if col in ds_out.data_vars:
-                ds_out[col] = np.log10(ds_out[col].clip(min=1e-4))
+        log10_mlotst_lags = bool(
+            reg_cfg.get("log10_mlotst_lags", DEFAULT_LOG10_MLOTST_LAGS.get(region, True))
+        )
+        if log10_mlotst_lags:
+            for lag in lag_days:
+                col = f"mlotst_lag{lag}"
+                if col in ds_out.data_vars:
+                    ds_out[col] = np.log10(ds_out[col].clip(min=1e-4))
 
     # 2. Velocity derivatives & ocean dynamics (matching glorys_features.py)
     if "uo" in ds_out.data_vars and "vo" in ds_out.data_vars:
@@ -342,6 +347,9 @@ def preprocess_region(
 
     lag_cfg = reg_cfg.get("lag_days", list(DEFAULT_LAG_DAYS))
     lag_days = tuple(int(x) for x in lag_cfg)
+    log10_mlotst_lags = bool(
+        reg_cfg.get("log10_mlotst_lags", DEFAULT_LOG10_MLOTST_LAGS.get(region, True))
+    )
     max_lag_days = int(reg_cfg.get("max_lag_days", max(lag_days, default=7)))
     if lag_days and max_lag_days < max(lag_days):
         max_lag_days = max(lag_days)
@@ -394,6 +402,7 @@ def preprocess_region(
             region=region,
             state_root=state_root,
             lag_days=lag_days,
+            log10_mlotst_lags=log10_mlotst_lags,
         )
     else:
         ds_preprocessed = ds_regrid
@@ -404,6 +413,7 @@ def preprocess_region(
             region=region,
             reg_cfg=reg_cfg,
             lag_days=lag_days if add_lags else (),
+            mlotst_prelogged=add_lags and log10_mlotst_lags,
         )
 
     ds_preprocessed.attrs["region"] = region

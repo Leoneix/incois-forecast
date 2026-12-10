@@ -59,7 +59,7 @@ regions:
     surface_only: true
     max_lag_days: 7
     lag_days: [3, 7]
-    log10_mlotst_lags: false
+    log10_mlotst_lags: true
     grid_step: 0.25
     regrid_method: "linear"
     models:
